@@ -131,7 +131,8 @@ function average(rows) {
 }
 
 function esc(text) {
-  return String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[ch]));
+  const amp = String.fromCharCode(38);
+  return String(text).split(amp).join(amp + "amp;").split("<").join(amp + "lt;").split(">").join(amp + "gt;").split('"').join(amp + "quot;").split("'").join(amp + "#39;");
 }
 
 function renderNav() {
