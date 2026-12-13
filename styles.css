@@ -73,7 +73,7 @@ h1 { margin: 0; font-family: Fraunces, Palatino, Georgia, serif; font-weight: 50
   display: flex; align-items: center; gap: 2px;
   background: var(--ink); border-radius: 0.75rem; padding: 0.35rem 0.5rem;
 }
-.money input { width: 3.2rem; background: transparent; border: 0; outline: none; text-align: right; }
+.money input { width: 5.6rem; background: transparent; border: 0; outline: none; text-align: right; }
 .money input.cents { width: 1.8rem; text-align: left; }
 .money .dim { color: var(--muted); }
 
