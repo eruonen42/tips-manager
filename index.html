@@ -223,18 +223,25 @@ function cell(date, inMonth) {
 
 function amountRow(job) {
   const cents = amount(selected, job.id);
-  const dollars = cents ? String(Math.floor(cents / 100)) : "";
-  const rem = cents ? String(cents % 100).padStart(2, "0") : "";
+  const shown = cents ? (Math.floor(cents / 100) + "." + String(cents % 100).padStart(2, "0")) : "";
   return `<div class="row">
     <i class="dot" style="background:${HEX[job.id]};width:12px;height:12px"></i>
     <span class="name">${esc(job.name)}</span>
     <label class="money">
       <span class="dim">$</span>
-      <input inputmode="numeric" data-job="${job.id}" data-part="d" value="${dollars}" placeholder="0" aria-label="${esc(job.name)} dollars" />
-      <span class="dim">.</span>
-      <input class="cents" inputmode="numeric" data-job="${job.id}" data-part="c" value="${rem}" placeholder="00" aria-label="${esc(job.name)} cents" />
+      <input inputmode="decimal" data-amount="${job.id}" value="${shown}" placeholder="0.00" aria-label="${esc(job.name)} amount" />
     </label>
   </div>`;
+}
+
+function centsFromTyped(raw) {
+  const cleaned = String(raw).replace(/[^\d.]/g, "");
+  if (!cleaned || cleaned === ".") return 0;
+  const parts = cleaned.split(".");
+  const dollars = Number(parts[0] || "0");
+  const frac = (parts[1] || "").slice(0, 2);
+  const cents = frac ? Number((frac + "00").slice(0, 2)) : 0;
+  return dollars * 100 + cents;
 }
 
 function statsHtml() {
@@ -334,10 +341,19 @@ function bind() {
       render();
     };
   });
-  document.querySelectorAll("input[data-job]").forEach((input) => {
+  document.querySelectorAll("input[data-amount]").forEach((input) => {
     input.oninput = () => {
-      input.value = input.value.replace(/\D/g, "").slice(0, input.dataset.part === "c" ? 2 : 5);
-      commitMoney(input.dataset.job);
+      let value = input.value.replace(/[^\d.]/g, "");
+      const dot = value.indexOf(".");
+      if (dot !== -1) {
+        value = value.slice(0, dot + 1) + value.slice(dot + 1).replace(/\./g, "").slice(0, 2);
+      }
+      const digits = dot === -1 ? value : value.slice(0, dot);
+      if (digits.length > 5) {
+        value = digits.slice(0, 5) + (dot === -1 ? "" : value.slice(dot));
+      }
+      input.value = value;
+      setAmount(selected, input.dataset.amount, centsFromTyped(value));
     };
   });
   document.querySelectorAll("[data-stat]").forEach((btn) => {
