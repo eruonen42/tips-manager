@@ -58,6 +58,14 @@ iOS can delete data for a site that lives only in a browser tab and is left unus
 - The install QR code is only a picture of the page address. Scanning it does not identify you, and the app does not read or log scans.
 - Uninstalling the home-screen icon, or clearing the site’s data in the browser, deletes the log. There is no remote backup.
 
+## Support
+
+If this app is useful, you can send a tip. These links only open the payment app. Tips Manager does not see who pays or how much.
+
+- [Venmo](https://venmo.com/u/Jonathan-Farnham-5) (@Jonathan-Farnham-5)
+- [PayPal](https://paypal.me/JonathanFarnham) (paypal.me/JonathanFarnham)
+- [X](https://x.com/JonFarnham) (@JonFarnham). X Money has no public pay-me address. Open the profile and send from the Money tab, or scan the QR code on the profile.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
